@@ -86,7 +86,20 @@ main{display:block;padding:clamp(14px,2.4vh,32px) var(--gap) 40px;max-width:1740
  .match{min-width:100%}#keys{font-size:13px}.side button{min-height:50px}#booth>div{width:100%}
 }
 @media(max-width:430px){.brand{font-size:18px}#help{font-size:13px}}
-</style><link rel="canonical" href="https://jn-growth.github.io/match-overlay/">
+
+#authorDialog{width:min(440px,92vw);max-height:85vh;overflow:auto;padding:23px;color:#132542;border:1px solid #cdd9ed;border-radius:14px;background:white;box-shadow:0 16px 65px #0e204145;text-align:left}
+#authorDialog::backdrop{background:#112a485c}
+#authorDialog h2{color:#132542;font-size:21px;font-weight:750;line-height:1.5;margin:0}
+#authorDialog p{margin:.78em 0;font-size:15px;line-height:1.65;color:#445573}
+#authorDialog a{display:block;font-size:15px;color:#1445bc;text-decoration:underline;padding:8px 0;line-height:1.6;width:100%}
+#authorDialog button{width:100%;margin:14px 0 0;padding:12px;border:0;border-radius:8px;color:white;background:#19385a;text-align:center;cursor:pointer;justify-content:center;min-height:44px;font-weight:650}
+@media print{#authorDialog,#authorOpen{display:none!important}}
+
+ header .navActions{display:flex;align-items:center;gap:8px;white-space:nowrap}
+ header .plain{padding:.3em .4em;font-size:15px}
+ @media(max-width:510px){header .plain{font-size:13px;padding:.15em}header .navActions{gap:6px}header .brand{font-size:17px;gap:5px}header .brand svg{width:20px}header{padding-inline:12px;gap:6px}}
+ @media(max-width:350px){header .brand{font-size:16px}header .brand svg{display:none}}
+ </style><link rel="canonical" href="https://jn-growth.github.io/match-overlay/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="赛点记分牌 · 双队大屏记分牌，比赛快捷键计分和换边">
 <meta property="og:description" content="两队现场加减分，快捷键记分，交换左右、撤销和全屏展示。">
@@ -94,7 +107,7 @@ main{display:block;padding:clamp(14px,2.4vh,32px) var(--gap) 40px;max-width:1740
 <meta property="og:url" content="https://jn-growth.github.io/match-overlay/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"赛点记分牌","url":"https://jn-growth.github.io/match-overlay/","description":"两队现场加减分，快捷键记分，交换左右、撤销和全屏展示。","inLanguage":"zh-CN","isAccessibleForFree":true,"operatingSystem":"Any","applicationCategory":"UtilitiesApplication"}</script></head>
-<body><header><h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M12 17v4M7 21h10M10 10h4M12 8v4"/></svg>赛点记分牌</h1><button class="plain" id="help">使用说明</button></header>
+<body><header><h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M12 17v4M7 21h10M10 10h4M12 8v4"/></svg>赛点记分牌</h1><div class="navActions"><button class="plain" id="help">使用说明</button><button class="plain" type="button" id="authorOpen" aria-haspopup="dialog" aria-controls="authorDialog">联系作者</button></div></header>
 <main>
 <div id="strip"><div id="live" aria-live="polite">
 <div id="heading"></div><div id="digits"><strong id="left"></strong><div id="points"><b id="a">12</b><span>∶</span><b id="b">09</b></div><strong id="right"></strong></div>
@@ -111,12 +124,12 @@ main{display:block;padding:clamp(14px,2.4vh,32px) var(--gap) 40px;max-width:1740
 
 </main><footer class="noprint" style="padding:22px var(--gap) 34px;background:white;border-top:1px solid var(--rule)">
  <div style="max-width:900px;margin:auto"><h2 style="font-size:1.18rem">怎样把电脑变成双队比赛记分牌？</h2><p style="line-height:1.8;margin:.7em 0;color:#435471">填写队名，点重置，再点全屏显示。按 D 或 L 给左队或右队加分，按 A 或 J 减分。按 Z 撤销上一步，Esc 退出全屏。分数只保留在当前页面，请勿刷新。</p>
- <div class="tools"><button id="copyPublic">复制工具网址</button><a class="howlink" rel="noopener noreferrer" target="_blank" href="https://github.com/jn-growth/match-overlay/issues/new?title=%E8%B5%9B%E7%82%B9%E8%AE%B0%E5%88%86%E7%89%8C%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE">反馈需求 ↗</a></div>
- <p class="hint">分享链接不含输入内容。GitHub 反馈公开可见，请勿附带个人信息。</p><input id="linkFallback" aria-label="工具网址" readonly hidden value="https://jn-growth.github.io/match-overlay/"></div></footer>
+<p class="hint" style="line-height:1.8;margin:10px 0">直播想只显示比分？导播版可将操作台与观众画面分开，支持计时、绿幕和透明比分条导出。<a href="https://jn-growth.itch.io/rallystrip-scoreboard" target="_blank" rel="noopener noreferrer">导播版 · 2.99 美元起（itch.io） ↗</a></p> <div class="tools"><button id="copyPublic">复制工具网址</button><a class="howlink" rel="noopener noreferrer" target="_blank" href="https://github.com/jn-growth/match-overlay/issues/new?title=%E8%B5%9B%E7%82%B9%E8%AE%B0%E5%88%86%E7%89%8C%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE">联系作者 ↗</a></div>
+ <p class="hint">分享链接不含输入内容。需要登录 GitHub，留言公开。请勿附带个人信息。</p><input id="linkFallback" aria-label="工具网址" readonly hidden value="https://jn-growth.github.io/match-overlay/"></div></footer>
 
 <dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">赛点记分牌 · 使用说明</h2><p>首次打开是示例比分。输入队名和赛事名称后先点「重置」。离开文字输入框后用 A / D 给左方减分或加分，J / L 调整右方，Z 撤销上一步。</p><p>比分范围为 0–999。交换左右会同时换队名和分数。重置会将双方比分清零，可以撤销。最多保留最近 150 次比分操作。全屏可按 Esc 或点击退出全屏返回。</p>
 <p>本机处理，关闭或刷新页面会清空当前输入。需要保留结果请先导出或记录。</p>
-<p class="hint" id="contribute" hidden><a class="howlink" href="https://github.com/jn-growth/match-overlay/issues/new?title=%E8%B5%9B%E7%82%B9%E8%AE%B0%E5%88%86%E7%89%8C%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE" target="_blank" rel="noopener noreferrer">在 GitHub 反馈需求 ↗</a>　反馈将公开，请勿附上真实名单、图片或联系方式。</p><button class="main" id="closeHelp">知道了</button></dialog>
+<p class="hint" style="line-height:1.8;margin:10px 0">直播想只显示比分？导播版可将操作台与观众画面分开，支持计时、绿幕和透明比分条导出。<a href="https://jn-growth.itch.io/rallystrip-scoreboard" target="_blank" rel="noopener noreferrer">导播版 · 2.99 美元起（itch.io） ↗</a></p><p class="hint" id="contribute" hidden><a class="howlink" href="https://github.com/jn-growth/match-overlay/issues/new?title=%E8%B5%9B%E7%82%B9%E8%AE%B0%E5%88%86%E7%89%8C%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE" target="_blank" rel="noopener noreferrer">联系作者（登录 GitHub 后公开留言）↗</a>　反馈将公开，请勿附上真实名单、图片或联系方式。</p><button class="main" id="closeHelp">知道了</button></dialog>
 <div id="message" hidden role="status"></div><noscript>请启用 JavaScript 后使用。</noscript>
 <script>'use strict'
 const $=id=>document.getElementById(id)
@@ -226,4 +239,14 @@ if(!$('pop'))renderBoard()
 </script><script>document.getElementById('copyPublic').onclick=async()=>{
     try{await navigator.clipboard.writeText('https://jn-growth.github.io/match-overlay/');toast('已复制工具网址，不含输入内容。')}
     catch{const input=document.getElementById('linkFallback');input.hidden=false;input.select();toast('请手动复制已选中的网址。')}
-  }</script><script>if(location.origin+location.pathname.replace(/index\.html$/,'')==='https://jn-growth.github.io/match-overlay/')document.getElementById('contribute').hidden=false</script></body></html>
+  }</script><script>if(location.origin+location.pathname.replace(/index\.html$/,'')==='https://jn-growth.github.io/match-overlay/')document.getElementById('contribute').hidden=false</script><dialog id="authorDialog" aria-label="联系作者"><h2>赛点记分牌 · 联系作者</h2>
+ <p>登录 GitHub 后可以公开提问。请用示例数据描述问题，之后可在同一条留言下查看回复。</p>
+ <p>不要上传原图、名单、订单截图、手机号或其他个人信息。</p>
+ <a href="https://github.com/jn-growth/match-overlay/issues/new?title=%E8%B5%9B%E7%82%B9%E8%AE%B0%E5%88%86%E7%89%8C%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88" target="_blank" rel="noopener noreferrer">在 GitHub 公开留言 ↗</a><a href="https://github.com/jn-growth/match-overlay/issues" target="_blank" rel="noopener noreferrer">查看已有问题 ↗</a><a href="https://jn-growth.itch.io/rallystrip-scoreboard" target="_blank" rel="noopener noreferrer">导播版 · 2.99 美元起（itch.io） ↗</a>
+ <button id="authorClose" type="button">关闭</button></dialog>
+ <script>(()=>{
+ const popup=document.getElementById('authorDialog')
+ popup.addEventListener('keydown',e=>e.stopPropagation())
+ document.getElementById('authorOpen').onclick=()=>{popup.setAttribute('aria-label',document.documentElement.lang==='en'?'Contact author':'联系作者');popup.showModal()}
+ document.getElementById('authorClose').onclick=()=>popup.close()
+ })()</script></body></html>
